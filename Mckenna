@@ -1,0 +1,732 @@
+print("BigFroot UI v1.3.5 replica loading...")
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local StatsService = game:GetService("Stats")
+local UserInputService = game:GetService("UserInputService")
+
+local lp = Players.LocalPlayer
+local pg = lp:WaitForChild("PlayerGui")
+if pg:FindFirstChild("BigFrootUI") then
+	pg.BigFrootUI:Destroy()
+end
+
+local UI = {
+	-- Home / Menu / Settings
+	Watermark = true,
+	TopTicker = true,
+	MobileBtn = true,
+	DimBg = false,
+	AutoHideAfterExec = false,
+	DraggableCards = false,
+	CollapseSidebar = false,
+	AutoScale = true,
+	UiScale = 1.00,
+	FontName = "Roboto",
+
+	-- Macro (lighter)
+	MacroName = "",
+	PlayBy = "Money",
+	RecordMacro = false,
+	PlayMacro = false,
+	EquipMacroUnits = false,
+	UseStoryMacros = false,
+	UseInfiniteMacros = false,
+	MacroMap = "None",
+
+	-- Auto Play (core)
+	UseSummerHunt = false,
+	PathPosition = 50,
+	PathAfterLeaves = 2,
+	AfterLeaves = 2,
+	PathThen = 26,
+	Spacing = 1,
+	CoverAllLanes = false,
+	PlaceNearBuffers = false,
+	WeatherAware = false,
+	ShowPlacementGrid = false,
+	FarmUnitsFirst = true,
+	AutoUpgrade = true,
+	UpgradeWhileSaving = false,
+	GriffinForm = "Off",
+	WalkLikeAPlayer = false,
+	MapPath = "None",
+	SelectedSlot = "Slot 1: Raukal",
+	PlacePriority = "off",
+	UpgradePriority = "off",
+	MaxPlace = 10,
+	MaxUpgrade = 15,
+	PlaceFromWave = "start",
+	UpgradeFromWave = "start",
+	PathPosMode = "main",
+	PlaceOnHill = false,
+
+	-- Join (core)
+	AutoJoin = false,
+	JoinMode = "Legend Stage",
+	JoinWorld = "Planet Greenie",
+	JoinAct = "1",
+	JoinDiff = "Normal",
+	Matchmaking = false,
+	AutoJoinChallenge = false,
+	AutoJoinDaily = false,
+	OnlyZeroDrops = false,
+	SkipModifier = "None",
+	AutoInvite = false,
+	InvitePlayer = "None",
+	AutoInviteParty = false,
+	HowToJoin = "Party",
+	AutoJoinPlayer = false,
+	TargetPlayer = "None",
+	Whitelist = "",
+	WaitBeforeLeave = 90,
+	LeaveWhenGone = false,
+	LeaveWhenOthers = false,
+	OnlyWithThem = false,
+	AutoInfinityCastle = false,
+	FloorMode = "Next Floor",
+	FixedFloor = 1,
+	CastleDiff = "Normal",
+	AutoPortal = false,
+	AutoStartPortal = false,
+	AutoNextPortal = false,
+	MostUsesLeft = false,
+	PortalName = "Any",
+	PortalTier = "Any",
+	AutoPickCards = false,
+	MaxPhysRes = 10,
+	MaxMagRes = 10,
+	TakeEnemyCards = false,
+	AutoJoinEvent = false,
+	HuntBingo = false,
+	HuntUnown = false,
+	AutoRaid = false,
+	RaidStage = "Highest Unlocked",
+	AutoArtifactRaid = false,
+	ClaimRaidRewards = false,
+	AutoContracts = false,
+	AutoDungeon = false,
+	OpenChests = "Only All Room 20",
+	AutoBuff = false,
+	StepAfterLock = false,
+	TakeShrines = false,
+	BuyShopItems = false,
+	LookAhead = false,
+	AvoidCurses = false,
+	CurseToAvoid = "None",
+	PrioRawChest = 10,
+	PrioChest = 8,
+	PrioHoard = 5,
+	PrioShop = 3,
+	PrioShrine = 2,
+	PrioBattle = 0,
+	TeamByWeakness = false,
+	PhysWeakTeam = "Keep Current",
+	MagWeakTeam = "Keep Current",
+	OtherWeakTeam = "Keep Current",
+	AutoEquipTeam = false,
+	DailyTeam = "Keep Current",
+	ContractsTeam = "Keep Current",
+	ArtifactRaidTeam = "Keep Current",
+	SwordsmithTeam = "Keep Current",
+	RaidsTeam = "Keep Current",
+	DungeonTeam = "Keep Current",
+	EventChallengeTeam = "Keep Current",
+	PortalsTeam = "Keep Current",
+	StoryInfTeam = "Keep Current",
+	CastleTeam = "Keep Current",
+	MistyTowerTeam = "Keep Current",
+	AutoSwordsmith = false,
+	SwordStage = "Best Available",
+	BloodMoonWipe = "Day",
+	SkipAfterLosses = false,
+	AutoMistyTower = false,
+	RestAfterLosses = "never",
+	AutoPlaceDefenses = false,
+	DefensePlaceAt = "A1",
+	DefensePathPos = 50,
+	AutoBuyVillageShop = false,
+	DefenseRarities = "Rare, Epic, Legendary, Mythic, Secret",
+	AutoEquipBest = false,
+	AutoRepair = false,
+	RepairBelow = 50,
+	AutoScrapWhenFull = false,
+	AutoForgeSell = false,
+	AutoUpgradeForge = false,
+	KeepOneSword = false,
+
+	-- Priority (lighter)
+	PrioChallenge = 7,
+	PrioDaily = 6,
+	PrioContracts = 5,
+	PrioEventChallenge = 4,
+	PrioArtifactRaid = 4,
+	PrioSwordsmith = 4,
+	PrioPortals = 3,
+	PrioDungeon = 3,
+	PrioRaid = 2,
+	PrioCastle = 2,
+	PrioMistyTower = 2,
+	PrioStoryInf = 1,
+
+	-- Game (core)
+	AutoVoteStart = false,
+	AutoSkipWave = false,
+	AutoNext = false,
+	AutoRetry = false,
+	AutoLeave = false,
+	VoteToLose = false,
+	MatchEnabled = false,
+	BuffUptime = false,
+	BuffUnit = "Commander",
+	FullBuff100 = false,
+	FullBuffUnit = "Commander",
+	WaitAfterDef = 4,
+	AutoAbility = false,
+	AbilityUnit = "All",
+	CastWhen = "Whenever",
+	WaitForEnemies = false,
+	EnemiesAtLeast = 15,
+	SnowReaperBlizzard = "Bar Full",
+	MeguminAim = "Enemy Base",
+	SellFarmUnits = false,
+	SellAllUnitsWave = false,
+	SellFarmUnitsWave = false,
+	LobbyOnInfWave = false,
+	LeavePlayersBelow = false,
+	AutoMahoraga = false,
+	MahoragaMode = "Auto",
+
+	-- Lobby (lighter)
+	AutoClaimQuests = false,
+	AutoClaimMilestones = false,
+	ClaimSummerBingo = false,
+	AcceptEventQuests = false,
+	SellSkyPortals = "keep all",
+	AutoBuyMerchant = false,
+	AutoBuySummerMerchant = false,
+	AutoSellSkins = false,
+	SellSkinRarities = "Rare",
+	KeepSkinCopies = 1,
+	AlwaysKeepSkin = true,
+	AutoBuyGoldShop = false,
+	AutoBuyRaidShop = false,
+	AutoBuyGamblerShop = false,
+	AutoSummon = false,
+	SummonCount = "10x",
+	SummonStopAt = "Mythic",
+	EquipBestCharms = false,
+	AutoSellCharms = false,
+	AutoReroll = false,
+	RerollStopAt = "Mythic",
+	KeepMythicTraits = true,
+
+	-- Webhook (lighter)
+	SendOnMatchEnd = false,
+	WebhookUrl = "",
+	DiscordUserId = "",
+	PingTarget = "@everyone",
+	PingOnDrop = false,
+	PingOnRarity = false,
+	PingOnlyOnLoss = false,
+
+	-- Misc (core)
+	Paused = false,
+	AutoExecute = false,
+	AutoReconnect = true,
+	AntiAfk = true,
+	AutoRedeemCodes = false,
+	UltraFpsBoost = false,
+	BlackScreen = false,
+	DeleteMap = false,
+	DeleteEnemies = false,
+
+	-- Settings / Theme (core)
+	ConfigName = "",
+	AutoloadMode = "All accounts",
+	AutosaveLoaded = false,
+	ToggleKey = "RightShift",
+	WeatherMode = "Off",
+	WeatherArea = "Inside UI",
+	WeatherAmount = 15,
+	WeatherSize = 100,
+	ThemePreset = "BigFroot",
+	ElementGlow = true,
+	CardOpacity = 1.00,
+	WindowOpacity = 1.00,
+	AccentGradient = false,
+	GradientAngle = 275,
+	Shimmer = false,
+	WindowGradient = false,
+	WallpaperUrl = "image or rbxassetid://...",
+	WallpaperDim = 0.76,
+	IconUrl = "image or rbxassetid://...",
+	PatternName = "None",
+	PatternStrength = 12,
+	ThemeName = ""
+}
+
+local Pal = {
+	Bg = Color3.fromRGB(22, 22, 22),
+	Side = Color3.fromRGB(27, 27, 27),
+	Card = Color3.fromRGB(32, 32, 32),
+	Row = Color3.fromRGB(38, 38, 38),
+	MenuBg = Color3.fromRGB(43, 43, 43),
+	Stroke = Color3.fromRGB(54, 54, 54),
+	Accent = Color3.fromRGB(235, 110, 45),
+	SwitchOff = Color3.fromRGB(68, 68, 68),
+	Knob = Color3.fromRGB(238, 238, 238),
+	Text = Color3.fromRGB(242, 242, 242),
+	Sub = Color3.fromRGB(162, 162, 162),
+	Green = Color3.fromRGB(92, 214, 132)
+}
+
+local function Round2(n)
+	return math.floor((tonumber(n) or 0) * 100 + 0.5) / 100
+end
+
+local function Corner(o, r)
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, r or 6)
+	c.Parent = o
+end
+
+local function Stroke(o, col, th)
+	local s = Instance.new("UIStroke")
+	s.Color = col or Pal.Stroke
+	s.Thickness = th or 1
+	s.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	s.Parent = o
+end
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "BigFrootUI"
+gui.ResetOnSpawn = false
+gui.IgnoreGuiInset = true
+gui.DisplayOrder = 999
+gui.Parent = pg
+
+local dimLayer = Instance.new("Frame")
+dimLayer.Size = UDim2.fromScale(1, 1)
+dimLayer.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+dimLayer.BackgroundTransparency = 0.55
+dimLayer.Visible = false
+dimLayer.ZIndex = 500
+dimLayer.Parent = gui
+
+local blackScreen = Instance.new("Frame")
+blackScreen.Size = UDim2.fromScale(1, 1)
+blackScreen.BackgroundColor3 = Color3.fromRGB(6, 6, 6)
+blackScreen.Visible = false
+blackScreen.ZIndex = 750
+blackScreen.Parent = gui
+
+local blackLbl = Instance.new("TextLabel")
+blackLbl.Size = UDim2.new(1, 0, 0, 30)
+blackLbl.Position = UDim2.new(0, 0, 0.48, 0)
+blackLbl.BackgroundTransparency = 1
+blackLbl.TextColor3 = Pal.Text
+blackLbl.Font = Enum.Font.GothamBold
+blackLbl.TextSize = 14
+blackLbl.Text = "BigFroot - Black Screen Active (Toggle in Misc to disable)"
+blackLbl.Parent = blackScreen
+
+-- Floating MENU button kept clear of Delta's top-left button
+local menuBtn = Instance.new("TextButton")
+menuBtn.Size = UDim2.fromOffset(44, 44)
+menuBtn.Position = UDim2.new(0, 12, 0.58, 0)
+menuBtn.BackgroundColor3 = Pal.Side
+menuBtn.TextColor3 = Pal.Text
+menuBtn.Font = Enum.Font.GothamBold
+menuBtn.TextSize = 9.5
+menuBtn.Text = "MENU"
+menuBtn.ZIndex = 920
+menuBtn.Parent = gui
+Corner(menuBtn, 22)
+Stroke(menuBtn, Pal.Accent, 1.5)
+
+-- Top Watermark Pill
+local wm = Instance.new("Frame")
+wm.Size = UDim2.fromOffset(214, 22)
+wm.Position = UDim2.new(0.5, -107, 0, 8)
+wm.BackgroundColor3 = Pal.Side
+wm.ZIndex = 850
+wm.Parent = gui
+Corner(wm, 11)
+Stroke(wm)
+
+local wmLbl = Instance.new("TextLabel")
+wmLbl.Size = UDim2.new(1, -12, 1, 0)
+wmLbl.Position = UDim2.fromOffset(8, 0)
+wmLbl.BackgroundTransparency = 1
+wmLbl.TextColor3 = Pal.Text
+wmLbl.Font = Enum.Font.GothamMedium
+wmLbl.TextSize = 9.5
+wmLbl.TextXAlignment = Enum.TextXAlignment.Left
+wmLbl.Text = "BigFroot  •  38 fps  •  116 ms"
+wmLbl.ZIndex = 860
+wmLbl.Parent = wm
+
+-- Main Window
+local win = Instance.new("Frame")
+win.Size = UDim2.new(0.84, 0, 0.80, 0)
+win.Position = UDim2.new(0.53, 0, 0.54, 0)
+win.AnchorPoint = Vector2.new(0.5, 0.5)
+win.BackgroundColor3 = Pal.Bg
+win.ClipsDescendants = true
+win.ZIndex = 600
+win.Parent = gui
+Corner(win, 10)
+Stroke(win, Pal.Stroke, 1.2)
+Instance.new("UISizeConstraint", win).MinSize = Vector2.new(340, 220)
+win.UISizeConstraint.MaxSize = Vector2.new(840, 460)
+
+local winScale = Instance.new("UIScale", win)
+winScale.Scale = UI.UiScale
+
+menuBtn.MouseButton1Click:Connect(function()
+	win.Visible = not win.Visible
+end)
+
+-- Top Bar
+local top = Instance.new("Frame")
+top.Size = UDim2.new(1, 0, 0, 34)
+top.BackgroundColor3 = Pal.Side
+top.BorderSizePixel = 0
+top.ZIndex = 610
+top.Parent = win
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(0, 72, 1, 0)
+title.Position = UDim2.fromOffset(10, 0)
+title.BackgroundTransparency = 1
+title.TextColor3 = Pal.Text
+title.Font = Enum.Font.GothamBold
+title.TextSize = 13
+title.TextXAlignment = Enum.TextXAlignment.Left
+title.Text = "BigFroot"
+title.ZIndex = 615
+title.Parent = top
+
+local ver = Instance.new("TextLabel")
+ver.Size = UDim2.fromOffset(38, 18)
+ver.Position = UDim2.fromOffset(78, 8)
+ver.BackgroundColor3 = Pal.Row
+ver.TextColor3 = Pal.Sub
+ver.Font = Enum.Font.GothamMedium
+ver.TextSize = 9
+ver.Text = "v1.3.5"
+ver.ZIndex = 615
+ver.Parent = top
+Corner(ver, 5)
+
+local activeLbl = Instance.new("TextLabel")
+activeLbl.Size = UDim2.new(1, -254, 1, 0)
+activeLbl.Position = UDim2.fromOffset(124, 0)
+activeLbl.BackgroundTransparency = 1
+activeLbl.TextColor3 = Pal.Text
+activeLbl.Font = Enum.Font.GothamBold
+activeLbl.TextSize = 11
+activeLbl.TextXAlignment = Enum.TextXAlignment.Left
+activeLbl.TextTruncate = Enum.TextTruncate.AtEnd
+activeLbl.Text = "Home"
+activeLbl.ZIndex = 615
+activeLbl.Parent = top
+
+local searchBox = Instance.new("TextBox")
+searchBox.Size = UDim2.new(0, 116, 0, 22)
+searchBox.Position = UDim2.new(1, -126, 0, 6)
+searchBox.BackgroundColor3 = Pal.Row
+searchBox.TextColor3 = Pal.Text
+searchBox.PlaceholderText = "Search..."
+searchBox.PlaceholderColor3 = Pal.Sub
+searchBox.Font = Enum.Font.Gotham
+searchBox.TextSize = 9.5
+searchBox.Text = ""
+searchBox.ClearTextOnFocus = false
+searchBox.ZIndex = 615
+searchBox.Parent = top
+Corner(searchBox, 6)
+Stroke(searchBox)
+
+-- Drag window by top header
+do
+	local drag, ds, ws
+	top.InputBegan:Connect(function(i)
+		if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then
+			drag, ds, ws = true, i.Position, win.Position
+		end
+	end)
+	UserInputService.InputChanged:Connect(function(i)
+		if drag and (i.UserInputType == Enum.UserInputType.MouseMovement or i.UserInputType == Enum.UserInputType.Touch) then
+			local d = i.Position - ds
+			win.Position = UDim2.new(ws.X.Scale, ws.X.Offset + d.X, ws.Y.Scale, ws.Y.Offset + d.Y)
+		end
+	end)
+	UserInputService.InputEnded:Connect(function(i)
+		if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then
+			drag = false
+		end
+	end)
+end
+
+-- Left Sidebar
+local sidebarWidth = 132
+local sidebar = Instance.new("ScrollingFrame")
+sidebar.Size = UDim2.new(0, sidebarWidth, 1, -72)
+sidebar.Position = UDim2.fromOffset(0, 34)
+sidebar.BackgroundColor3 = Pal.Side
+sidebar.BorderSizePixel = 0
+sidebar.ScrollBarThickness = 2
+sidebar.ScrollingDirection = Enum.ScrollingDirection.Y
+sidebar.ScrollingEnabled = true
+sidebar.Active = true
+sidebar.CanvasSize = UDim2.new(0, 0, 0, 0)
+sidebar.ZIndex = 610
+sidebar.Parent = win
+
+local sideLayout = Instance.new("UIListLayout", sidebar)
+sideLayout.SortOrder = Enum.SortOrder.LayoutOrder
+sideLayout.Padding = UDim.new(0, 2)
+sideLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+	sidebar.CanvasSize = UDim2.new(0, 0, 0, sideLayout.AbsoluteContentSize.Y + 14)
+end)
+
+local sp = Instance.new("UIPadding", sidebar)
+sp.PaddingTop = UDim.new(0, 6)
+sp.PaddingLeft = UDim.new(0, 6)
+sp.PaddingRight = UDim.new(0, 6)
+
+-- Sidebar Footer
+local footer = Instance.new("Frame")
+footer.Size = UDim2.new(0, sidebarWidth, 0, 38)
+footer.Position = UDim2.new(0, 0, 1, -38)
+footer.BackgroundColor3 = Pal.Side
+footer.BorderSizePixel = 0
+footer.ZIndex = 615
+footer.Parent = win
+Stroke(footer)
+
+local footName = Instance.new("TextLabel")
+footName.Size = UDim2.new(1, -10, 0, 16)
+footName.Position = UDim2.fromOffset(6, 3)
+footName.BackgroundTransparency = 1
+footName.TextColor3 = Pal.Text
+footName.Font = Enum.Font.GothamBold
+footName.TextSize = 9
+footName.TextXAlignment = Enum.TextXAlignment.Left
+footName.TextTruncate = Enum.TextTruncate.AtEnd
+footName.Text = lp.Name
+footName.ZIndex = 620
+footName.Parent = footer
+
+local footExp = Instance.new("TextLabel")
+footExp.Size = UDim2.new(1, -10, 0, 14)
+footExp.Position = UDim2.fromOffset(6, 19)
+footExp.BackgroundTransparency = 1
+footExp.TextColor3 = Pal.Green
+footExp.Font = Enum.Font.GothamMedium
+footExp.TextSize = 8.5
+footExp.TextXAlignment = Enum.TextXAlignment.Left
+footExp.TextTruncate = Enum.TextTruncate.AtEnd
+footExp.Text = "Expires: lifetime"
+footExp.ZIndex = 620
+footExp.Parent = footer
+
+-- Right Content Area (2-Column Layout)
+local content = Instance.new("Frame")
+content.Size = UDim2.new(1, -sidebarWidth, 1, -34)
+content.Position = UDim2.fromOffset(sidebarWidth, 34)
+content.BackgroundTransparency = 1
+content.ZIndex = 605
+content.Parent = win
+
+local allPages = {}
+local allSideItems = {}
+local allSearchRows = {}
+
+local function MakeTwoColumnPage()
+	local scroll = Instance.new("ScrollingFrame")
+	scroll.Size = UDim2.new(1, -10, 1, -8)
+	scroll.Position = UDim2.fromOffset(5, 4)
+	scroll.BackgroundTransparency = 1
+	scroll.ScrollBarThickness = 3
+	scroll.ScrollingDirection = Enum.ScrollingDirection.Y
+	scroll.ScrollingEnabled = true
+	scroll.Active = true
+	scroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+	scroll.Visible = false
+	scroll.ZIndex = 610
+	scroll.Parent = content
+
+	local leftCol = Instance.new("Frame")
+	leftCol.Name = "LeftCol"
+	leftCol.Size = UDim2.new(0.5, -4, 0, 0)
+	leftCol.Position = UDim2.new(0, 0, 0, 0)
+	leftCol.BackgroundTransparency = 1
+	leftCol.ZIndex = 612
+	leftCol.Parent = scroll
+
+	local rightCol = Instance.new("Frame")
+	rightCol.Name = "RightCol"
+	rightCol.Size = UDim2.new(0.5, -4, 0, 0)
+	rightCol.Position = UDim2.new(0.5, 4, 0, 0)
+	rightCol.BackgroundTransparency = 1
+	rightCol.ZIndex = 612
+	rightCol.Parent = scroll
+
+	local leftList = Instance.new("UIListLayout", leftCol)
+	leftList.SortOrder = Enum.SortOrder.LayoutOrder
+	leftList.Padding = UDim.new(0, 8)
+
+	local rightList = Instance.new("UIListLayout", rightCol)
+	rightList.SortOrder = Enum.SortOrder.LayoutOrder
+	rightList.Padding = UDim.new(0, 8)
+
+	local function refreshCanvas()
+		local lh = leftList.AbsoluteContentSize.Y
+		local rh = rightList.AbsoluteContentSize.Y
+		leftCol.Size = UDim2.new(0.5, -4, 0, lh)
+		rightCol.Size = UDim2.new(0.5, -4, 0, rh)
+		scroll.CanvasSize = UDim2.new(0, 0, 0, math.max(lh, rh) + 18)
+	end
+
+	leftList:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(refreshCanvas)
+	rightList:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(refreshCanvas)
+
+	table.insert(allPages, scroll)
+	return { Scroll = scroll, Left = leftCol, Right = rightCol, Refresh = refreshCanvas }
+end
+
+local function CardBuilder(pageObj)
+	local cardCounter = 0
+
+	return function(_, cardTitle, sideHint)
+		cardCounter += 1
+		local targetCol = (sideHint == "right") and pageObj.Right
+			or (sideHint == "left") and pageObj.Left
+			or ((cardCounter % 2 == 1) and pageObj.Left or pageObj.Right)
+
+		local card = Instance.new("Frame")
+		card.LayoutOrder = cardCounter
+		card.Size = UDim2.new(1, 0, 0, 60)
+		card.BackgroundColor3 = Pal.Card
+		card.ZIndex = 615
+		card.Parent = targetCol
+		Corner(card, 8)
+		Stroke(card)
+
+		local hdr = Instance.new("TextLabel")
+		hdr.Size = UDim2.new(1, -12, 0, 22)
+		hdr.Position = UDim2.fromOffset(8, 2)
+		hdr.BackgroundTransparency = 1
+		hdr.TextColor3 = Pal.Text
+		hdr.Font = Enum.Font.GothamBold
+		hdr.TextSize = 10.5
+		hdr.TextXAlignment = Enum.TextXAlignment.Left
+		hdr.TextTruncate = Enum.TextTruncate.AtEnd
+		hdr.Text = cardTitle
+		hdr.ZIndex = 620
+		hdr.Parent = card
+
+		local body = Instance.new("Frame")
+		body.Size = UDim2.new(1, -12, 0, 0)
+		body.Position = UDim2.fromOffset(6, 24)
+		body.BackgroundTransparency = 1
+		body.ZIndex = 620
+		body.Parent = card
+
+		local bl = Instance.new("UIListLayout", body)
+		bl.SortOrder = Enum.SortOrder.LayoutOrder
+		bl.Padding = UDim.new(0, 5)
+
+		bl:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+			local bh = bl.AbsoluteContentSize.Y
+			body.Size = UDim2.new(1, -12, 0, bh)
+			card.Size = UDim2.new(1, 0, 0, bh + 32)
+			pageObj.Refresh()
+		end)
+
+		local orderNum = 0
+		local function nextOrder()
+			orderNum += 1
+			return orderNum
+		end
+
+		local function RegisterSearch(inst, text)
+			table.insert(allSearchRows, { inst = inst, label = string.lower(text or "") })
+		end
+
+		return {
+			Label = function(__, t, highlightCol)
+				local l = Instance.new("TextLabel")
+				l.LayoutOrder = nextOrder()
+				l.Size = UDim2.new(1, 0, 0, 16)
+				l.BackgroundTransparency = 1
+				l.TextColor3 = highlightCol or Pal.Sub
+				l.Font = Enum.Font.Gotham
+				l.TextSize = 9
+				l.TextXAlignment = Enum.TextXAlignment.Left
+				l.TextTruncate = Enum.TextTruncate.AtEnd
+				l.Text = "  " .. t
+				l.ZIndex = 625
+				l.Parent = body
+				RegisterSearch(l, t)
+				return l
+			end,
+
+			-- Real pill toggle switch (track + sliding knob)
+			Toggle = function(__, t, k, fn)
+				local row = Instance.new("TextButton")
+				row.LayoutOrder = nextOrder()
+				row.Size = UDim2.new(1, 0, 0, 22)
+				row.BackgroundTransparency = 1
+				row.Text = ""
+				row.ZIndex = 625
+				row.Parent = body
+
+				local lbl = Instance.new("TextLabel")
+				lbl.Size = UDim2.new(1, -44, 1, 0)
+				lbl.Position = UDim2.fromOffset(2, 0)
+				lbl.BackgroundTransparency = 1
+				lbl.TextColor3 = Pal.Text
+				lbl.Font = Enum.Font.Gotham
+				lbl.TextSize = 9.5
+				lbl.TextXAlignment = Enum.TextXAlignment.Left
+				lbl.TextTruncate = Enum.TextTruncate.AtEnd
+				lbl.Text = t
+				lbl.ZIndex = 626
+				lbl.Parent = row
+
+				local track = Instance.new("Frame")
+				track.Size = UDim2.fromOffset(32, 16)
+				track.Position = UDim2.new(1, -34, 0.5, -8)
+				track.BackgroundColor3 = Pal.SwitchOff
+				track.ZIndex = 626
+				track.Parent = row
+				Corner(track, 8)
+
+				local knob = Instance.new("Frame")
+				knob.Size = UDim2.fromOffset(12, 12)
+				knob.Position = UDim2.fromOffset(2, 2)
+				knob.BackgroundColor3 = Pal.Knob
+				knob.ZIndex = 627
+				knob.Parent = track
+				Corner(knob, 6)
+
+				local function paint()
+					local on = UI[k] == true
+					track.BackgroundColor3 = on and Pal.Accent or Pal.SwitchOff
+					knob.Position = on and UDim2.fromOffset(18, 2) or UDim2.fromOffset(2, 2)
+				end
+				paint()
+
+				row.MouseButton1Click:Connect(function()
+					UI[k] = not (UI[k] == true)
+					paint()
+					if fn then fn(UI[k]) end
+				end)
+				RegisterSearch(row, t)
+			end,
+
+			Button = fun
